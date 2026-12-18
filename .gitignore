@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+
+# Node
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# App data
+data/
+*.db
+*.db-shm
+*.db-wal
+backend/evals/reports/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Claude Code: personal settings stay local, shared config is committed
+.claude/settings.local.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
