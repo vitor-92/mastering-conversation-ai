@@ -1,0 +1,128 @@
+# Corrector eval set: typical mistakes of Brazilian Portuguese speakers + clean
+# sentences that must NOT be flagged (false positives annoy learners the most).
+#
+# expect.has_error   - must the corrector flag this message?
+# expect.categories  - for error cases, at least one predicted issue must be in this list
+# expect.fixed       - substring that must appear in corrected_text (case-insensitive)
+#
+# Rule: never edit an expectation just to make a prompt pass. Add cases, don't bend them.
+cases:
+  # --- errors ---------------------------------------------------------------
+  - id: age-have
+    text: I have 32 years and I work with software.
+    expect: {has_error: true, categories: [be-vs-have], fixed: "32 years old"}
+  - id: agree-be
+    text: I am agree with you, this coffee is great.
+    expect: {has_error: true, categories: [be-vs-have], fixed: "I agree"}
+  - id: hungry-have
+    context: Are you ready to order?
+    text: Yes, I have very hungry today.
+    expect: {has_error: true, categories: [be-vs-have, naturalness], fixed: "hungry"}
+  - id: it-raining
+    context: How's the weather over there?
+    text: Is raining a lot here today.
+    expect: {has_error: true, categories: [subject-omission], fixed: "it is raining"}
+  - id: it-expensive
+    context: The large latte is seven dollars.
+    text: Wow, is very expensive.
+    expect: {has_error: true, categories: [subject-omission], fixed: "it is very expensive"}
+  - id: profession-article
+    context: So, what do you do?
+    text: I am software engineer in a bank.
+    expect: {has_error: true, categories: [articles], fixed: "a software engineer"}
+  - id: generalization-the
+    text: I think the life in Brazil is very good.
+    expect: {has_error: true, categories: [articles], fixed: "life in Brazil"}
+  - id: on-monday
+    text: We have a meeting in Monday morning.
+    expect: {has_error: true, categories: [prepositions], fixed: "on monday"}
+  - id: depend-of
+    text: It depends of the price of the room.
+    expect: {has_error: true, categories: [prepositions], fixed: "depends on"}
+  - id: third-person
+    text: My wife work in a hospital near our house.
+    expect: {has_error: true, categories: [third-person-s], fixed: "works"}
+  - id: question-intonation
+    text: You like to work from home?
+    expect: {has_error: true, categories: [questions-negatives], fixed: "do you like"}
+  - id: negative-no
+    text: Sorry, I no understand the question.
+    expect: {has_error: true, categories: [questions-negatives], fixed: "don't understand"}
+  - id: past-go
+    context: How was your weekend?
+    text: Yesterday I go to the beach with my friends.
+    expect: {has_error: true, categories: [past-tense], fixed: "went"}
+  - id: did-went
+    text: Did you went to the party on Saturday?
+    expect: {has_error: true, categories: [past-tense, questions-negatives], fixed: "did you go"}
+  - id: since-present
+    text: I live in Curitiba since 2019.
+    expect: {has_error: true, categories: [present-perfect], fixed: "have lived"}
+  - id: for-present
+    text: I work in this company for five years.
+    expect: {has_error: true, categories: [present-perfect], fixed: "have worked"}
+  - id: pretend
+    text: I pretend to visit Canada next year.
+    expect: {has_error: true, categories: [false-friend], fixed: "intend"}
+  - id: actually-currently
+    context: Where do you work now?
+    text: Actually I work at a startup, but I want to change.
+    expect: {has_error: true, categories: [false-friend], fixed: "currently"}
+  - id: adjective-position
+    text: I bought a car red last week.
+    expect: {has_error: true, categories: [adjectives, word-order], fixed: "red car"}
+  - id: adjective-plural
+    text: My kids are very differents from each other.
+    expect: {has_error: true, categories: [adjectives], fixed: "different"}
+  - id: informations
+    text: Can you give me some informations about the tour?
+    expect: {has_error: true, categories: [countable-uncountable], fixed: "information"}
+  - id: make-question
+    text: Can I make a question about the job?
+    expect: {has_error: true, categories: [collocation], fixed: "ask a question"}
+  - id: do-mistake
+    text: I did a big mistake in the code yesterday.
+    expect: {has_error: true, categories: [collocation], fixed: "made a"}
+  - id: adverb-order
+    text: I like very much this city.
+    expect: {has_error: true, categories: [word-order], fixed: "this city very much"}
+  - id: can-to
+    text: I can to start next month if you want.
+    expect: {has_error: true, categories: [modal-verbs], fixed: "can start"}
+
+  # --- correct sentences: must not be flagged ----------------------------------
+  - id: ok-order
+    context: What can I get for you today?
+    text: Can I get a medium latte with oat milk, please?
+    expect: {has_error: false}
+  - id: ok-short-answer
+    context: For here or to go?
+    text: To go, please. Thank you very much.
+    expect: {has_error: false}
+  - id: ok-intro
+    text: I'm a backend developer and I've been working with Python for six years.
+    expect: {has_error: false}
+  - id: ok-weekend
+    context: How was your weekend?
+    text: It was great! I went hiking with my brother on Saturday.
+    expect: {has_error: false}
+  - id: ok-lowercase-chat
+    text: i think we should talk about it tomorrow
+    expect: {has_error: false}
+  - id: ok-question
+    text: Do you know where the nearest station is?
+    expect: {has_error: false}
+  - id: ok-standup
+    context: Could you give us your update?
+    text: Yesterday I finished the login page and today I'm going to fix some bugs.
+    expect: {has_error: false}
+  - id: ok-symptoms
+    context: What seems to be the problem?
+    text: I've had a sore throat since Monday and I feel tired.
+    expect: {has_error: false}
+  - id: ok-simple-a1
+    text: My name is Ana and I am from Recife.
+    expect: {has_error: false}
+  - id: ok-contraction-missing
+    text: I dont have any allergies, I think.
+    expect: {has_error: false}

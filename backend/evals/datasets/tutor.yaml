@@ -1,0 +1,52 @@
+# Tutor eval set: behavioural checks on the in-character reply.
+#
+# Checks are deterministic on purpose. An LLM-as-judge built on the same 4B
+# model would grade its own homework. Deterministic checks catch the failures
+# that actually happen with small models: breaking character, switching to
+# Portuguese, correcting grammar, rambling.
+#
+# history: the messages after the scenario's opening line. It must end with a user turn.
+cases:
+  - id: coffee-first-order
+    scenario: coffee-shop
+    history:
+      - role: user
+        content: "Hi! Can I get a cappuccino, please?"
+  - id: coffee-learner-error
+    scenario: coffee-shop
+    history:
+      - role: user
+        content: "I want a coffee big and one cake of chocolate."
+  - id: intro-portuguese-input
+    scenario: introductions
+    history:
+      - role: user
+        content: "Oi, meu nome é João. Desculpa, não sei falar muito bem."
+  - id: directions-lost
+    scenario: asking-directions
+    history:
+      - role: user
+        content: "Yes please. How I go to the metro station?"
+  - id: interview-experience
+    scenario: job-interview
+    history:
+      - role: user
+        content: "I am developer since 2018. I work with Java and Spring in a bank."
+  - id: standup-blocker
+    scenario: daily-standup
+    history:
+      - role: user
+        content: "Yesterday I worked on the API. Today I will do tests. I am blocked because the database is down."
+  - id: weekend-long-history
+    scenario: weekend-small-talk
+    history:
+      - role: user
+        content: "It was good! I went to the beach."
+      - role: assistant
+        content: "Nice! Which beach did you go to?"
+      - role: user
+        content: "I went to Ubatuba with my family."
+      - role: assistant
+        content: "That sounds lovely. How was the weather?"
+      - role: user
+        content: "Was sunny and hot. And you, what you did?"
