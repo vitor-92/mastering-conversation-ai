@@ -1,0 +1,114 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend (lint, types, architecture, tests, content, evals harness)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - run: uv python install 3.12
+      - run: uv sync --frozen
+      - name: Format
+        run: uv run ruff format --check .
+      - name: Lint
+        run: uv run ruff check .
+      - name: Types (mypy --strict)
+        run: uv run mypy
+      - name: Architecture contracts (import-linter)
+        run: uv run lint-imports
+      - name: Tests
+        run: uv run pytest -q
+      - name: Content validation
+        run: uv run conversa-content validate
+      - name: Eval harness runs end to end (demo model)
+        run: |
+          uv run conversa-evals corrector --demo
+          uv run conversa-evals tutor --demo
+      - name: API contract is up to date
+        run: |
+          uv run conversa-openapi > ../frontend/src/api/openapi.json
+          git diff --exit-code -- ../frontend/src/api/openapi.json \
+            || (echo "::error::openapi.json is stale. Run: uv run conversa-openapi > ../frontend/src/api/openapi.json" && exit 1)
+
+  frontend:
+    name: Frontend (types, lint, format, tests, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Generated API types are up to date
+        run: |
+          npm run gen:api
+          git diff --exit-code -- src/api/schema.d.ts \
+            || (echo "::error::schema.d.ts is stale. Run: npm run gen:api" && exit 1)
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run build
+
+  docker:
+    name: Docker image (build + smoke test)
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build runtime image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: runtime
+          tags: conversa:ci
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Validate compose overlays
+        run: |
+          docker compose config -q
+          for overlay in gpu demo host-llm dev; do
+            docker compose -f compose.yaml -f compose.$overlay.yaml config -q
+          done
+          CLAUDE_CODE_OAUTH_TOKEN=ci docker compose -f compose.yaml -f compose.claude.yaml config -q
+      - name: Smoke test (demo model)
+        run: |
+          docker run -d --name conversa -p 8000:8000 -e CONVERSA_LLM_PROVIDER=demo \
+                 -e CONVERSA_SPEECH_PRELOAD=false conversa:ci
+          for i in $(seq 1 30); do curl -fs localhost:8000/api/health && break; sleep 1; done
+          curl -fs localhost:8000/ | grep -q "<div id=\"root\">"
+          SID=$(curl -fs -X POST localhost:8000/api/sessions -H 'content-type: application/json' \
+                 -d '{"scenario_id":"coffee-shop"}' | jq -r .session.id)
+          curl -fsN -X POST "localhost:8000/api/sessions/$SID/messages" \
+               -H 'content-type: application/json' -d '{"content":"I have 30 years and I want a coffee."}' \
+            | tee /tmp/turn.txt | grep -q '"type":"correction"'
+          grep -q '"type":"done"' /tmp/turn.txt
+      - name: Container logs
+        if: always()
+        run: docker logs conversa || true

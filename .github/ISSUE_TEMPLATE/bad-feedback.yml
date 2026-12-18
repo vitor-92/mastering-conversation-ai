@@ -1,0 +1,31 @@
+name: Wrong correction or odd tutor reply
+description: The tutor or the corrector behaved badly. These become eval cases.
+labels: [agent-quality]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: Shown in the app header / `GET /api/health`.
+      placeholder: gemma3:4b on Ollama
+    validations: { required: true }
+  - type: input
+    id: scenario
+    attributes:
+      label: Scenario
+      placeholder: coffee-shop
+  - type: textarea
+    id: message
+    attributes:
+      label: What you wrote (and the previous tutor line, if relevant)
+    validations: { required: true }
+  - type: textarea
+    id: got
+    attributes:
+      label: What the app said
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it should have said
+    validations: { required: true }

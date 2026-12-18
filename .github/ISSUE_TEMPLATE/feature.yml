@@ -1,0 +1,15 @@
+name: Feature or content request
+description: A new scenario, lesson, language pair or app feature.
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [Scenario, Lesson, Language pair, App feature, Other]
+    validations: { required: true }
+  - type: textarea
+    id: description
+    attributes:
+      label: What and why
+    validations: { required: true }
