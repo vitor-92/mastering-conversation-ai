@@ -1,0 +1,15 @@
+# Overlay: try the app with the rule-based demo model. No GPU, no model download.
+#
+#   docker compose -f compose.yaml -f compose.demo.yaml up --build
+#
+# The model services move to an inactive profile, so they do not start.
+
+services:
+  ollama:
+    profiles: [bundled-llm]
+  ollama-pull:
+    profiles: [bundled-llm]
+  app:
+    environment:
+      CONVERSA_LLM_PROVIDER: demo
+    depends_on: !reset {}

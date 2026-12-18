@@ -1,0 +1,21 @@
+# Overlay: use Claude through your Claude subscription (Claude Code runtime). No GPU,
+# no Ollama, no API key. See ADR 0009.
+#
+#   1. On the host, once:   claude setup-token          (needs Claude Code installed)
+#   2. In .env:             CLAUDE_CODE_OAUTH_TOKEN=<token printed above>
+#   3.                      docker compose -f compose.yaml -f compose.claude.yaml up --build
+#
+# The token stays in your .env and is passed to the container as an environment
+# variable. Do not set ANTHROPIC_API_KEY: it would take precedence and bill the API.
+
+services:
+  ollama:
+    profiles: [bundled-llm]
+  ollama-pull:
+    profiles: [bundled-llm]
+  app:
+    environment:
+      CONVERSA_LLM_PROVIDER: claude_code
+      CONVERSA_CLAUDE_MODEL: ${CONVERSA_CLAUDE_MODEL:-opus}
+      CLAUDE_CODE_OAUTH_TOKEN: ${CLAUDE_CODE_OAUTH_TOKEN:?run `claude setup-token` and put CLAUDE_CODE_OAUTH_TOKEN in .env}
+    depends_on: !reset {}

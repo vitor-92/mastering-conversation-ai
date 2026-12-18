@@ -1,0 +1,15 @@
+# Overlay: give the Ollama container the NVIDIA GPU.
+# Linux: needs the NVIDIA Container Toolkit. Windows: Docker Desktop with WSL2 + a recent NVIDIA driver.
+#
+#   docker compose -f compose.yaml -f compose.gpu.yaml up --build
+#   docker compose exec ollama nvidia-smi        # check the GPU is visible
+
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

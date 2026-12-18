@@ -1,0 +1,17 @@
+# Overlay: use a model server already running on the host (native Ollama,
+# LM Studio, llama.cpp). Best option on macOS, where containers cannot use the GPU.
+#
+#   docker compose -f compose.yaml -f compose.host-llm.yaml up --build
+#   HOST_LLM_URL=http://host.docker.internal:1234/v1 docker compose ...   # LM Studio
+
+services:
+  ollama:
+    profiles: [bundled-llm]
+  ollama-pull:
+    profiles: [bundled-llm]
+  app:
+    environment:
+      CONVERSA_LLM_BASE_URL: ${HOST_LLM_URL:-http://host.docker.internal:11434/v1}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on: !reset {}

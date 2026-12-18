@@ -1,0 +1,48 @@
+# Overlay: development with hot reload. Source is bind-mounted into the containers.
+#
+#   docker compose -f compose.yaml -f compose.dev.yaml up --build
+#   # UI with hot reload: http://localhost:5173   API: http://localhost:8000/docs
+#
+# Run the quality gates inside the dev image (no local Python/Node needed):
+#   docker compose -f compose.yaml -f compose.dev.yaml run --rm --no-deps app pytest -q
+#   docker compose -f compose.yaml -f compose.dev.yaml run --rm --no-deps app sh -c "ruff check . && mypy && lint-imports"
+#   docker compose -f compose.yaml -f compose.dev.yaml run --rm app conversa-evals corrector
+#   docker compose -f compose.yaml -f compose.dev.yaml run --rm --no-deps web npm test
+#
+# Combine with compose.demo.yaml to develop without a model, or compose.gpu.yaml for GPU.
+
+services:
+  app:
+    build:
+      target: backend-dev
+    image: conversa:dev
+    environment:
+      CONVERSA_CORS_ORIGINS: '["http://localhost:5173"]'
+      WATCHFILES_FORCE_POLLING: "true"   # file events do not cross Windows/macOS bind mounts
+    volumes:
+      - ./backend/src:/app/backend/src
+      - ./backend/tests:/app/backend/tests
+      - ./backend/evals:/app/backend/evals
+      - ./content:/app/content
+      - app-data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      target: frontend-dev
+    image: conversa-web:dev
+    ports:
+      - "127.0.0.1:${CONVERSA_WEB_PORT:-5173}:5173"
+    environment:
+      API_PROXY_TARGET: http://app:8000
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - ./frontend:/app/frontend
+      - /app/frontend/node_modules     # keep the container's node_modules
+    depends_on:
+      - app

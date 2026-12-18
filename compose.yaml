@@ -1,0 +1,74 @@
+# Full local stack: model server + model download + app.
+#
+#   docker compose up --build                                   # CPU
+#   docker compose -f compose.yaml -f compose.gpu.yaml up --build   # NVIDIA GPU
+#
+# Other overlays: compose.demo.yaml (no model), compose.host-llm.yaml (use the
+# model server already on your machine), compose.dev.yaml (hot reload, tests).
+# Tip: set COMPOSE_FILE in .env to pick overlays once (see .env.example).
+
+name: conversa
+
+services:
+  ollama:
+    image: ollama/ollama:${OLLAMA_VERSION:-latest}
+    volumes:
+      - ollama-models:/root/.ollama
+    environment:
+      OLLAMA_KEEP_ALIVE: 30m       # keep the model in VRAM between turns
+      OLLAMA_NUM_PARALLEL: "1"     # small GPUs: one request at a time (see ADR 0003)
+    ports:
+      - "127.0.0.1:11434:11434"
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  # One-shot: downloads the configured model(s) into the shared volume, then exits.
+  ollama-pull:
+    image: ollama/ollama:${OLLAMA_VERSION:-latest}
+    depends_on:
+      ollama:
+        condition: service_healthy
+    volumes:
+      - ollama-models:/root/.ollama
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      MODEL: ${CONVERSA_LLM_MODEL:-gemma3:4b}
+      CORRECTOR_MODEL: ${CONVERSA_CORRECTOR_MODEL:-}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - ollama pull "$$MODEL" && { [ -z "$$CORRECTOR_MODEL" ] || ollama pull "$$CORRECTOR_MODEL"; }
+    restart: "no"
+
+  app:
+    build:
+      context: .
+      target: runtime
+    image: conversa:local
+    ports:
+      - "127.0.0.1:${CONVERSA_PORT:-8000}:8000"
+    environment:
+      CONVERSA_LLM_PROVIDER: ${CONVERSA_LLM_PROVIDER:-openai_compatible}
+      CONVERSA_LLM_BASE_URL: http://ollama:11434/v1
+      CONVERSA_LLM_MODEL: ${CONVERSA_LLM_MODEL:-gemma3:4b}
+      CONVERSA_CORRECTOR_MODEL: ${CONVERSA_CORRECTOR_MODEL:-}
+      CONVERSA_LLM_STRUCTURED_OUTPUT: ${CONVERSA_LLM_STRUCTURED_OUTPUT:-json_schema}
+      # voice: Whisper + Kokoro run inside this container; models land in app-data/models
+      CONVERSA_SPEECH_ENABLED: ${CONVERSA_SPEECH_ENABLED:-true}
+      CONVERSA_STT_MODEL: ${CONVERSA_STT_MODEL:-small.en}
+      CONVERSA_TTS_VOICE: ${CONVERSA_TTS_VOICE:-af_heart}
+    volumes:
+      - app-data:/app/data
+    depends_on:
+      ollama:
+        condition: service_healthy
+      ollama-pull:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  ollama-models:
+  app-data:
