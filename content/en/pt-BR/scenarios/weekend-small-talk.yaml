@@ -1,0 +1,18 @@
+id: weekend-small-talk
+title: Conversa sobre o fim de semana
+level: A2
+description: Segunda-feira de manhã, um colega de trabalho pergunta como foi seu fim de semana.
+learner_goal: Contar o que você fez no fim de semana usando o passado e fazer perguntas de volta.
+ai_role: a friendly coworker chatting by the coffee machine on Monday morning
+setting: The office kitchen on a Monday morning. You and the learner are colleagues. Talk about what each of you did on the weekend. Share your own weekend too and ask follow-up questions that invite past-tense answers.
+opening_line: Morning! How was your weekend? Did you do anything fun?
+vocabulary:
+  - term: I went to...
+    translation: Eu fui para...
+  - term: It was relaxing / exhausting
+    translation: Foi tranquilo / cansativo
+  - term: What about you?
+    translation: E você?
+  - term: I stayed home
+    translation: Fiquei em casa
+tags: [social, work]

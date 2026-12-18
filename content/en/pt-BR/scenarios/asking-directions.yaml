@@ -1,0 +1,18 @@
+id: asking-directions
+title: Pedindo informação na rua
+level: A2
+description: Você está perdido em Londres e precisa chegar a uma estação de metrô.
+learner_goal: Pedir direções, confirmar o caminho e perguntar quanto tempo leva.
+ai_role: a helpful local walking in central London
+setting: A busy street near Covent Garden in London. The learner stops you to ask how to get to the nearest Underground station. Give simple directions with landmarks (turn left, go straight, next to the bank).
+opening_line: Oh, hi! You look a bit lost. Can I help you find something?
+vocabulary:
+  - term: How do I get to...?
+    translation: Como eu chego em...?
+  - term: turn left / turn right
+    translation: vire à esquerda / à direita
+  - term: go straight ahead
+    translation: siga em frente
+  - term: Is it far from here?
+    translation: É longe daqui?
+tags: [travel, city]

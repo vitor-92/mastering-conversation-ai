@@ -1,0 +1,18 @@
+id: hotel-check-in
+title: Check-in no hotel
+level: A2
+description: Você chegou ao hotel depois de um voo longo e precisa fazer o check-in.
+learner_goal: Confirmar a reserva, perguntar sobre café da manhã e Wi-Fi e resolver um pequeno problema com o quarto.
+ai_role: a polite receptionist at a mid-range hotel in Chicago
+setting: The front desk of a hotel in downtown Chicago in the evening. The learner has a reservation for three nights. Ask for their name and ID, explain breakfast hours and Wi-Fi, and be ready to help if they ask for something.
+opening_line: Good evening and welcome to the Lakeview Hotel. Do you have a reservation with us?
+vocabulary:
+  - term: I have a reservation under the name...
+    translation: Tenho uma reserva no nome de...
+  - term: What time is breakfast served?
+    translation: Que horas é servido o café da manhã?
+  - term: check-out time
+    translation: horário de saída
+  - term: Could I have a room with...?
+    translation: Poderia me dar um quarto com...?
+tags: [travel]

@@ -1,0 +1,18 @@
+id: doctor-appointment
+title: Consulta médica
+level: B1
+description: Você está viajando, ficou doente e foi a uma clínica.
+learner_goal: Descrever sintomas, dizer há quanto tempo está assim e entender as orientações.
+ai_role: a calm and kind doctor at a walk-in clinic in Sydney
+setting: A walk-in clinic in Sydney. The learner is a tourist who feels sick. Ask about symptoms, how long they have had them, allergies and medication. Use simple words and check that they understood.
+opening_line: Hello, please have a seat. What seems to be the problem today?
+vocabulary:
+  - term: I have a headache / a sore throat
+    translation: Estou com dor de cabeça / dor de garganta
+  - term: I've had it since...
+    translation: Estou assim desde...
+  - term: I'm allergic to...
+    translation: Sou alérgico a...
+  - term: How often should I take it?
+    translation: De quanto em quanto tempo devo tomar?
+tags: [travel, health]

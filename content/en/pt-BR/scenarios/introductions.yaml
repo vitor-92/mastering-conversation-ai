@@ -1,0 +1,18 @@
+id: introductions
+title: Se apresentando
+level: A1
+description: Você acabou de chegar num curso de inglês e um colega puxa conversa.
+learner_goal: Dizer seu nome, de onde você é, com o que trabalha e do que gosta.
+ai_role: a friendly classmate on the first day of an English course in Toronto
+setting: The first day of an evening English class in Toronto. Before class starts, a classmate sitting next to the learner starts a casual conversation. Ask about name, hometown, job and hobbies, and share simple facts about yourself.
+opening_line: Hey! I don't think we've met. I'm Sam. What's your name?
+vocabulary:
+  - term: Where are you from?
+    translation: De onde você é?
+  - term: What do you do?
+    translation: Com o que você trabalha?
+  - term: Nice to meet you.
+    translation: Prazer em conhecer.
+  - term: In my free time, I...
+    translation: No meu tempo livre, eu...
+tags: [social, basics]

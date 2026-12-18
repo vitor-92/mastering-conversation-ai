@@ -1,0 +1,177 @@
+# Error taxonomy for Brazilian Portuguese speakers learning English.
+#
+# This file is a contract shared by three parts of the system:
+#   - the corrector agent: `id` values become the JSON-schema enum it must choose from;
+#   - the review/progress features: errors are counted per category;
+#   - the lessons: `lesson` links each category to the theory that explains it.
+#
+# Rules (enforced by `conversa-content validate`):
+#   - ids are kebab-case and unique;
+#   - `lesson`, when present, must match an existing lesson id;
+#   - every example must have both `wrong` and `right`.
+categories:
+  - id: be-vs-have
+    name: To be x to have
+    description: Usar "have" onde o inglês usa "be" (idade, fome, frio, razão) ou "be" sobrando antes de verbos.
+    lesson: verb-to-be
+    examples:
+      - wrong: I have 25 years.
+        right: I am 25 years old.
+      - wrong: I am agree with you.
+        right: I agree with you.
+
+  - id: subject-omission
+    name: Sujeito omitido
+    description: Omitir o sujeito, principalmente o "it" em frases sobre tempo, clima e opinião.
+    lesson: subject-pronouns-it
+    examples:
+      - wrong: Is raining today.
+        right: It is raining today.
+      - wrong: Is very expensive.
+        right: It is very expensive.
+
+  - id: articles
+    name: Artigos
+    description: Omitir "a/an" antes de profissões ou usar "the" em generalizações.
+    lesson: articles
+    examples:
+      - wrong: I am engineer.
+        right: I am an engineer.
+      - wrong: The life is beautiful.
+        right: Life is beautiful.
+
+  - id: prepositions
+    name: Preposições
+    description: Escolha errada de preposição (in/on/at, depend on, arrive in/at).
+    lesson: prepositions-in-on-at
+    examples:
+      - wrong: The meeting is in Monday.
+        right: The meeting is on Monday.
+      - wrong: It depends of the price.
+        right: It depends on the price.
+
+  - id: third-person-s
+    name: Terceira pessoa (-s)
+    description: Esquecer o -s/-es do presente simples com he, she e it.
+    lesson: present-simple
+    examples:
+      - wrong: She work in a bank.
+        right: She works in a bank.
+
+  - id: questions-negatives
+    name: Perguntas e negativas
+    description: Fazer perguntas só com entonação ou negar com "no" em vez de usar do/does/did.
+    lesson: questions-and-negatives
+    examples:
+      - wrong: You like coffee?
+        right: Do you like coffee?
+      - wrong: I no understand.
+        right: I don't understand.
+
+  - id: past-tense
+    name: Passado simples
+    description: Usar presente para fatos terminados ou errar a forma do passado.
+    lesson: past-simple
+    examples:
+      - wrong: Yesterday I go to the beach.
+        right: Yesterday I went to the beach.
+      - wrong: Did you went there?
+        right: Did you go there?
+
+  - id: present-perfect
+    name: Present perfect
+    description: Usar presente simples com "since/for" ou passado simples para experiências sem tempo definido.
+    lesson: present-perfect
+    examples:
+      - wrong: I live here since 2020.
+        right: I have lived here since 2020.
+      - wrong: I work here for three years.
+        right: I have worked here for three years.
+
+  - id: false-friend
+    name: Falsos cognatos
+    description: Palavra parecida com o português mas com outro significado.
+    lesson: false-friends
+    examples:
+      - wrong: I pretend to travel next year.
+        right: I intend to travel next year.
+      - wrong: Actually, I live in São Paulo.
+        right: Currently, I live in São Paulo.
+
+  - id: adjectives
+    name: Adjetivos
+    description: Adjetivo depois do substantivo ou adjetivo no plural.
+    lesson: adjectives
+    examples:
+      - wrong: I have a car red.
+        right: I have a red car.
+      - wrong: They are differents.
+        right: They are different.
+
+  - id: countable-uncountable
+    name: Contáveis e incontáveis
+    description: Pluralizar substantivos incontáveis (information, advice, furniture) ou errar much/many.
+    lesson: countable-uncountable
+    examples:
+      - wrong: Can you give me some informations?
+        right: Can you give me some information?
+      - wrong: There are many peoples here.
+        right: There are many people here.
+
+  - id: collocation
+    name: Combinações de palavras
+    description: Combinações que não soam naturais em inglês, como make/do, take/have.
+    lesson: make-vs-do
+    examples:
+      - wrong: Can I make a question?
+        right: Can I ask a question?
+      - wrong: I did a mistake.
+        right: I made a mistake.
+
+  - id: word-order
+    name: Ordem das palavras
+    description: Advérbio no lugar errado ou ordem de pergunta trocada.
+    lesson: word-order
+    examples:
+      - wrong: I like very much pizza.
+        right: I like pizza very much.
+      - wrong: What you want to eat?
+        right: What do you want to eat?
+
+  - id: modal-verbs
+    name: Verbos modais
+    description: Usar "to" depois de can/must/should ou flexionar o modal.
+    lesson: modal-verbs
+    examples:
+      - wrong: I can to help you.
+        right: I can help you.
+      - wrong: She cans swim.
+        right: She can swim.
+
+  - id: vocabulary
+    name: Vocabulário
+    description: Palavra errada para o contexto (que não é falso cognato).
+    examples:
+      - wrong: I want to learn to drive a bicycle.
+        right: I want to learn to ride a bicycle.
+
+  - id: spelling
+    name: Ortografia
+    description: Palavra escrita errado (não conta maiúsculas ou pontuação).
+    examples:
+      - wrong: I recieved your message.
+        right: I received your message.
+
+  - id: naturalness
+    name: Naturalidade
+    description: Frase correta, mas um nativo diria de outro jeito.
+    examples:
+      - wrong: I am with hunger.
+        right: I'm hungry.
+
+  - id: other
+    name: Outros
+    description: Erro que não se encaixa nas outras categorias.
+    examples:
+      - wrong: He is more tall than me.
+        right: He is taller than me.

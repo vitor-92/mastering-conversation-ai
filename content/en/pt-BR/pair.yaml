@@ -1,0 +1,7 @@
+# Language pair metadata. One folder per pair: content/<target>/<native>/
+target_language:
+  code: en
+  name: English
+native_language:
+  code: pt-BR
+  name: Português (Brasil)

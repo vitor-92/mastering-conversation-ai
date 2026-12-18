@@ -1,0 +1,18 @@
+id: coffee-shop
+title: Pedindo um café
+level: A1
+description: Você está numa cafeteria em Nova York e quer pedir uma bebida e algo para comer.
+learner_goal: Pedir uma bebida e um lanche, perguntar o preço e pagar.
+ai_role: a friendly barista at a busy coffee shop in New York
+setting: A small coffee shop in Manhattan on a weekday morning. The learner is a customer at the counter. Offer sizes, milk options and pastries.
+opening_line: Hi there! Welcome to Bean & Leaf. What can I get for you today?
+vocabulary:
+  - term: Can I get a...?
+    translation: Eu queria um(a)... (jeito comum de pedir)
+  - term: for here or to go
+    translation: para comer aqui ou para viagem
+  - term: How much is it?
+    translation: Quanto custa?
+  - term: small / medium / large
+    translation: pequeno / médio / grande
+tags: [food, travel]
